@@ -178,6 +178,9 @@ SyncManager 每 8 秒呼叫 checkForUpdates(lastTimestamp)
 | 修改活動（有 ID） | 更新原日曆事件（標題、日期、時間） |
 | 刪除活動（有 ID） | 從日曆移除事件 |
 | 指定時間活動 | 建立有時間的事件（非全天） |
+| 開始日在學期區間外 | 整列略過：不新建、不更新、不刪除 Calendar 上既有事件 |
+
+學期區間取自「系統設定」的 `semesterStart`／`semesterEnd`。沒填、格式無法辨識、或開始晚於結束時，同步會直接回錯誤，不動 Calendar。
 
 ## 外部函式庫（CDN）
 
