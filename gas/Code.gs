@@ -1406,6 +1406,22 @@ function handleSyncToCalendar(user, role) {
       });
     }
 
+    const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+    if (!isoDate.test(semesterStart) || !isoDate.test(semesterEnd)) {
+      return jsonResponse({
+        success: false,
+        error: '「管理 → 系統設定」的學期日期無法辨識，請改成 YYYY-MM-DD 格式',
+      });
+    }
+
+    if (semesterStart > semesterEnd) {
+      return jsonResponse({
+        success: false,
+        error: '學期開始日（' + semesterStart + '）晚於結束日（' + semesterEnd +
+               '），請到「管理 → 系統設定」修正後再同步',
+      });
+    }
+
     const calendar = CalendarApp.getCalendarById(CONFIG.CALENDAR_ID);
     if (!calendar) {
       return jsonResponse({ success: false, error: '無法存取 Google Calendar，請確認日曆 ID 是否正確' });
